@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro — Lua de mel 2026/27</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 13mm 15mm 13mm;
+    @bottom-left { content: "Lua de mel · Roma, Orvieto, Toscana & Munique · 23/12/2026 a 08/01/2027"; font: 7.5pt Inter, sans-serif; color: #777; }
+    @bottom-right { content: "página " counter(page) " de " counter(pages); font: 7.5pt Inter, sans-serif; color: #777; }
+  }
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5d5d5d;
+    --rule: #cfcfcf;
+    --soft: #f3efe9;
+    --accent: #8f3a1d;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, Lato, sans-serif; font-size: 9pt; line-height: 1.38; color: var(--ink); }
+  h1, h2, h3 { font-family: "Inter Display", Inter, sans-serif; margin: 0; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 12.5pt; font-weight: 700; color: var(--accent); margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.2pt solid var(--accent); }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 4pt; }
+  .page-break { break-before: page; }
+
+  /* Capa */
+  .cover { border-bottom: 2pt solid var(--ink); padding-bottom: 8pt; margin-bottom: 12pt; }
+  .cover .kicker { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; margin-bottom: 3pt; }
+  .cover .sub { font-size: 10.5pt; color: var(--muted); margin-top: 3pt; }
+  .cover .route { font-size: 9pt; margin-top: 6pt; }
+  .cover .route b { font-weight: 600; }
+
+  /* Tabelas */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 3.2pt 5pt; border-bottom: 0.6pt solid var(--rule); }
+  th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; border-bottom: 1pt solid var(--ink); }
+  tr { break-inside: avoid; }
+  .overview td { font-size: 8.6pt; }
+  .overview td.n { color: var(--muted); width: 4%; }
+  .overview td.date { white-space: nowrap; font-weight: 600; width: 11%; }
+  .overview td.where { width: 15%; }
+  .overview td.temp { white-space: nowrap; width: 15%; }
+  .overview td.buy { width: 22%; color: var(--muted); }
+  .overview tr.city-start td { border-top: 1pt solid #999; }
+  .temp b { font-weight: 600; }
+  .small { font-size: 7.8pt; color: var(--muted); }
+  .ok { color: #2d6a2d; font-weight: 600; }
+  .todo { color: var(--accent); font-weight: 600; }
+
+  .note { background: var(--soft); padding: 6pt 8pt; margin-top: 8pt; font-size: 8.2pt; border-left: 2pt solid var(--accent); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .box { border: 0.8pt solid var(--rule); padding: 6pt 8pt; break-inside: avoid; }
+  .box h3 { font-size: 9.5pt; margin-bottom: 4pt; }
+  .box ul { margin: 0; padding-left: 12pt; }
+  .box li { margin-bottom: 2.5pt; }
+  .nw { white-space: nowrap; }
+  .blank { display: inline-block; min-width: 46mm; border-bottom: 0.6pt solid #888; }
+
+  /* Dias */
+  .part { font-family: "Inter Display", Inter, sans-serif; font-size: 12.5pt; font-weight: 700; color: var(--accent); margin: 12pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.2pt solid var(--accent); break-after: avoid; }
+  .part:first-child { margin-top: 0; }
+  .day { break-inside: avoid; margin-bottom: 9pt; padding-bottom: 7pt; border-bottom: 0.6pt solid var(--rule); }
+  .day-head { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 8pt; margin-bottom: 4pt; }
+  .day-num { font-family: "Inter Display", Inter, sans-serif; font-weight: 700; font-size: 10pt; color: #fff; background: var(--ink); padding: 1pt 5pt; border-radius: 2pt; }
+  .day-title { font-family: "Inter Display", Inter, sans-serif; font-size: 11pt; font-weight: 700; }
+  .day-title span { font-weight: 500; color: var(--muted); }
+  .day-temp { font-size: 8.4pt; white-space: nowrap; border: 0.8pt solid var(--ink); padding: 1pt 5pt; border-radius: 8pt; }
+  .slots { display: grid; grid-template-columns: 19mm 1fr; column-gap: 6pt; row-gap: 2.5pt; }
+  .slots dt { font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding-top: 1pt; }
+  .slots dd { margin: 0; }
+  .slots dd.tip { color: var(--muted); }
+  .check { display: inline-block; width: 7pt; height: 7pt; border: 0.8pt solid var(--ink); margin-right: 3pt; vertical-align: -0.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1: VISÃO GERAL ============ -->
+<div class="cover">
+  <div class="kicker">Roteiro da lua de mel</div>
+  <h1>Roma, Orvieto, Toscana &amp; Munique</h1>
+  <div class="sub">23 de dezembro de 2026 a 08 de janeiro de 2027 · slow travel: no máximo uma atração grande por dia, sempre de manhã</div>
+  <div class="route"><b>5 noites</b> Roma · <b>1</b> Orvieto · <b>6</b> Florença &amp; Toscana · <b>2</b> Munique (casa de amigos) · <b>1</b> Roma</div>
+</div>
+
+<h2>Visão geral</h2>
+<table class="overview">
+  <thead>
+    <tr><th>Dia</th><th>Data</th><th>Onde</th><th>Temperatura prevista</th><th>Destaque do dia</th><th>Ingressos e reservas</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="n">1</td><td class="date">Qui 24/12</td><td class="where">Roma</td><td class="temp"><b>5–13 °C</b></td><td>Chegada + ceia simples no hotel (Vigília de Natal)</td><td class="buy">Ceia comprada em Termini</td></tr>
+    <tr><td class="n">2</td><td class="date">Sex 25/12</td><td class="where">Roma</td><td class="temp"><b>5–13 °C</b></td><td>Natal: <i>Urbi et Orbi</i> na Praça São Pedro + Roma Barroca a pé</td><td class="buy"><span class="ok">✓</span> Almoço reservado</td></tr>
+    <tr><td class="n">3</td><td class="date">Sáb 26/12</td><td class="where">Roma</td><td class="temp"><b>5–13 °C</b></td><td>Galleria Borghese + Pincio + Trastevere</td><td class="buy">Borghese 9h</td></tr>
+    <tr><td class="n">4</td><td class="date">Dom 27/12</td><td class="where">Roma</td><td class="temp"><b>5–13 °C</b></td><td>Coliseu, Palatino e Fórum + bairro Monti</td><td class="buy"><span class="ok">✓</span> Coliseu 8h45</td></tr>
+    <tr><td class="n">5</td><td class="date">Seg 28/12</td><td class="where">Roma</td><td class="temp"><b>4–12 °C</b></td><td>Pantheon e Caravaggios + Vaticano à tarde + Praça São Pedro iluminada</td><td class="buy"><span class="ok">✓</span> Vaticano (visita guiada)</td></tr>
+    <tr class="city-start"><td class="n">6</td><td class="date">Ter 29/12</td><td class="where">Roma ➔ Orvieto</td><td class="temp"><b>2–10 °C</b></td><td>Trem de ~1h15 + Duomo de Orvieto + pôr do sol no penhasco</td><td class="buy"><span class="ok">✓</span> Hotel · trem e Duomo no dia</td></tr>
+    <tr class="city-start"><td class="n">7</td><td class="date">Qua 30/12</td><td class="where">Orvieto ➔ Florença</td><td class="temp"><b>2–10 °C</b></td><td>Pozzo di San Patrizio + Orvieto subterrânea + trem + 1º passeio por Florença</td><td class="buy">Tudo no dia</td></tr>
+    <tr><td class="n">8</td><td class="date">Qui 31/12</td><td class="where">Florença</td><td class="temp"><b>2–10 °C</b><br><span class="small">meia-noite ~4 °C</span></td><td>Uffizi + spa + Réveillon na praça</td><td class="buy"><span class="ok">✓</span> Uffizi 9h30 · spa</td></tr>
+    <tr><td class="n">9</td><td class="date">Sex 01/01</td><td class="where">Florença</td><td class="temp"><b>2–10 °C</b></td><td>Ano Novo tranquilo: Oltrarno, Piazzale Michelangelo, San Miniato</td><td class="buy">—</td></tr>
+    <tr><td class="n">10</td><td class="date">Sáb 02/01</td><td class="where">Florença</td><td class="temp"><b>2–10 °C</b></td><td>Duomo (cúpula, Batistério, Museu) + Mercato Centrale</td><td class="buy">Brunelleschi Pass</td></tr>
+    <tr><td class="n">11</td><td class="date">Dom 03/01</td><td class="where">Siena</td><td class="temp"><b>2–9 °C</b></td><td>Bate-volta a Siena</td><td class="buy">Tudo no dia</td></tr>
+    <tr><td class="n">12</td><td class="date">Seg 04/01</td><td class="where">Chianti</td><td class="temp"><b>2–10 °C</b></td><td>Vinícolas com almoço + San Gimignano</td><td class="buy">Tour do Chianti</td></tr>
+    <tr class="city-start"><td class="n">13</td><td class="date">Ter 05/01</td><td class="where">Florença ➔ Munique</td><td class="temp">Florença <b>3–11 °C</b><br>Munique <b>−2 a 4 °C</b></td><td>Accademia (<i>David</i>) de manhã + ida para Munique no fim da tarde</td><td class="buy"><span class="ok">✓</span> Accademia 9h30 · transporte</td></tr>
+    <tr><td class="n">14</td><td class="date">Qua 06/01</td><td class="where">Munique</td><td class="temp"><b>−2 a 4 °C</b><br><span class="small">pistas: bem mais frio</span></td><td>Dia de Reis: esqui com os amigos</td><td class="buy">Passe de esqui</td></tr>
+    <tr class="city-start"><td class="n">15</td><td class="date">Qui 07/01</td><td class="where">Munique ➔ Roma</td><td class="temp">Munique <b>−2 a 4 °C</b><br>Roma <b>5–12 °C</b></td><td>Manhã em Munique + easyJet 17h25 ➔ Roma 19h05 + jantar de despedida</td><td class="buy">Voo, hotel em Roma, jantar</td></tr>
+    <tr><td class="n">16</td><td class="date">Sex 08/01</td><td class="where">Roma ➔ Fortaleza</td><td class="temp"><b>5–12 °C</b></td><td>TP833 13:35 ➔ Lisboa · TP35 17:30 ➔ Fortaleza 21:05</td><td class="buy">—</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>Sobre a temperatura:</b> média da mínima e da máxima dos últimos 20 anos (2006–2025) em cada cidade, na semana de cada dia (dados ERA5 via Open-Meteo, consultados em 04/12/2026). Ainda não existe previsão do tempo de verdade para essas datas: ela só fica confiável uns 7 dias antes. Nessa época chove em ~1 de cada 3 dias na Itália e em ~metade dos dias em Munique (lá, muitas vezes neve). Nas pistas de esqui, contem com 5–10 °C a menos que na cidade. O sol se põe por volta das 16h40.
+</div>
+
+<!-- ============ PÁGINA 2: VOOS, HOSPEDAGEM, FERIADOS ============ -->
+<div class="page-break"></div>
+<h2>Voos (TAP)</h2>
+<table>
+  <thead><tr><th>Data</th><th>Voo</th><th>Trecho</th><th>Horário</th></tr></thead>
+  <tbody>
+    <tr><td>Qua 23/12</td><td>TP36</td><td>Fortaleza (FOR) ➔ Lisboa (LIS)</td><td>22:50 ➔ 10:10 (pouso 24/12)</td></tr>
+    <tr><td>Qui 24/12</td><td>TP834</td><td>Lisboa (LIS) ➔ Roma Fiumicino (FCO)</td><td>12:45 ➔ 16:45</td></tr>
+    <tr><td>Sex 08/01</td><td>TP833</td><td>Roma Fiumicino (FCO) ➔ Lisboa (LIS)</td><td>13:35 ➔ 15:45</td></tr>
+    <tr><td>Sex 08/01</td><td>TP35</td><td>Lisboa (LIS) ➔ Fortaleza (FOR)</td><td>17:30 ➔ 21:05</td></tr>
+  </tbody>
+</table>
+<p class="small" style="margin-top:4pt">Ida: imigração em Lisboa (conexão de 2h35) — ir direto para a imigração e procurar o portão automático RAPID4ALL. Check-in online abre 36h antes: ida em 22/12 às 10h50 (horário de Fortaleza); volta em 07/01 à 1h35 (horário de Roma).</p>
+
+<h2>Hospedagem</h2>
+<table>
+  <thead><tr><th>Cidade</th><th>Onde</th><th>Datas</th><th>Reserva e chegada</th></tr></thead>
+  <tbody>
+    <tr><td><b>Roma</b></td><td>The Cross Hotel<br><span class="small">Via di Santa Croce in Gerusalemme, 40 · metrô Manzoni (Linha A)</span></td><td class="nw">24/12 ➔ 29/12</td><td>Reserva 59066726 (24–28/12) + reserva separada (28–29/12): pedir o mesmo quarto</td></tr>
+    <tr><td><b>Orvieto</b></td><td><span class="blank">&nbsp;</span><br><span class="small">centro histórico</span></td><td class="nw">29/12 ➔ 30/12</td><td>Combinar a entrega das malas por volta das 11h30</td></tr>
+    <tr><td><b>Florença</b></td><td>Hotel Mia Cara &amp; Spa<br><span class="small">Via Faenza, 90 · 200 m da estação Santa Maria Novella</span></td><td class="nw">30/12 ➔ 05/01</td><td>Booking nº 5827443879 · deixar as malas na recepção em 05/01</td></tr>
+    <tr><td><b>Munique</b></td><td>Casa de amigos<br><span class="small">Riesstraße 60, 80993 München (Moosach)</span></td><td class="nw">05/01 ➔ 07/01</td><td>Aeroporto: trem S1 até Moosach (~30 min) · Hauptbahnhof: U1 até Olympia-Einkaufszentrum (~12 min)</td></tr>
+    <tr><td><b>Roma</b></td><td><span class="blank">&nbsp;</span><br><span class="small">sugestão: Trastevere</span></td><td class="nw">07/01 ➔ 08/01</td><td>Fiumicino ➔ estação Trastevere: trem FL1 (~30 min) · Termini: Leonardo Express (32 min)</td></tr>
+  </tbody>
+</table>
+
+<h2>Feriados e fechamentos que moldaram o roteiro</h2>
+<table>
+  <thead><tr><th style="width:11%">Data</th><th>O que acontece</th><th style="width:34%">Como resolvemos</th></tr></thead>
+  <tbody>
+    <tr><td>25/12</td><td>Fecham Museus do Vaticano, Coliseu, Pantheon e quase todos os museus. Muitos restaurantes fecham.</td><td>Dia ao ar livre e almoço reservado</td></tr>
+    <tr><td>26/12</td><td>Museus do Vaticano fechados (Santo Stefano)</td><td>Galleria Borghese</td></tr>
+    <tr><td>27/12</td><td>Último domingo do mês: Vaticano grátis e lotado</td><td>Coliseu</td></tr>
+    <tr><td>28/12</td><td>Segunda: Borghese e Castel Sant'Angelo fechados</td><td>Vaticano, com o Pantheon de manhã</td></tr>
+    <tr><td>01/01</td><td>Fecham Uffizi, Accademia, Palazzo Pitti e cúpula do Duomo</td><td>Dia sem ingressos, só passeio</td></tr>
+    <tr><td>03/01</td><td>1º domingo: museus de Florença grátis e lotados; Duomo de Siena só abre às 13h30</td><td>Bate-volta a Siena</td></tr>
+    <tr><td>04/01</td><td>Segunda: Uffizi, Accademia e Pitti fechados</td><td>Tour no Chianti</td></tr>
+    <tr><td>06/01</td><td>Dia de Reis, feriado também na Baviera: lojas fechadas, pistas cheias</td><td>Esqui com os amigos</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ DIA A DIA ============ -->
+<div class="page-break"></div>
+<div class="part">Roma — 24 a 29 de dezembro</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">1</span><div class="day-title">Qui 24/12 · Chegada &amp; Vigília de Natal <span>· Roma</span></div><span class="day-temp">5–13 °C</span></div>
+  <dl class="slots">
+    <dt>Chegada</dt><dd>Pouso no FCO às 16:45 → <b>Leonardo Express</b> até Termini (32 min) → metrô Linha A até Manzoni (2 estações) → hotel, por volta das 18h30.</dd>
+    <dt>Noite</dt><dd><b>Ceia simples no hotel.</b> Na passagem por Termini (~17h45), comprar no supermercado da estação ou no Mercato Centrale: vinho, prosecco, queijos, presunto, focaccia e panetone (~€30–50 o casal). Pedir na recepção taças, saca-rolhas e o terraço.</dd>
+    <dt>Atenção</dt><dd class="tip">Em 24/12 metrô e ônibus param às 21h, e no dia 25 até os supermercados fecham: comprar também um lanche para o dia 25. Opcional: missa da noite de Natal na Basílica de Santa Maria Maggiore (~15 min a pé, sem ingresso; confirmar horário).</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">2</span><div class="day-title">Sex 25/12 · Natal no Vaticano + Roma Barroca a pé <span>· Roma</span></div><span class="day-temp">5–13 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>Manzoni → Ottaviano (Linha A, ~20 min; horários reduzidos no Natal). Chegar à <b>Praça São Pedro até ~10h</b> (fila de revista). Missa nos telões e <b>bênção <i>Urbi et Orbi</i></b> por volta do meio-dia — grátis. Presépio e árvore da praça.</dd>
+    <dt>Almoço</dt><dd>Almoço de Natal reservado, em Borgo ou Prati.</dd>
+    <dt>Tarde</dt><dd>A pé (~3 km, plano): Via della Conciliazione → Castel Sant'Angelo (por fora) → <b>Ponte Sant'Angelo</b> → <b>Piazza Navona</b> (mercado de Natal) → Pantheon (por fora) → <b>Fontana di Trevi</b> ao anoitecer → <b>Piazza di Spagna</b> e as luzes da Via Condotti.</dd>
+    <dt>Volta</dt><dd>Metrô Spagna → Manzoni (Linha A).</dd>
+    <dt>Ingressos</dt><dd class="tip">Fontana di Trevi: descer até a água custa €2 por pessoa (9h–22h, só cartão); da praça é grátis. Validar hoje o bilhete semanal CIS.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">3</span><div class="day-title">Sáb 26/12 · Borghese, Pincio &amp; Trastevere <span>· Roma</span></div><span class="day-temp">5–13 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Galleria Borghese às 9h</b> (visita de 2h: Bernini e Caravaggios). Depois, parque Villa Borghese até a <b>Terrazza del Pincio</b> e descida à <b>Piazza del Popolo</b>.</dd>
+    <dt>Almoço</dt><dd>Arredores da Piazza del Popolo / Via Margutta.</dd>
+    <dt>Tarde</dt><dd>Livre — descanso no hotel.</dd>
+    <dt>Noite</dt><dd><b>Trastevere</b>: ruelas, Basílica de Santa Maria in Trastevere (mosaicos dourados, grátis) e jantar. Sábado é o dia mais cheio: reservar.</dd>
+    <dt>Como ir</dt><dd class="tip">Borghese de táxi (~10 min) ou ônibus 910 desde Termini; volta Flaminio → Manzoni (Linha A). Trastevere: táxi ou tram 8 desde Largo Argentina.</dd>
+    <dt>Ingressos</dt><dd class="tip">Galleria Borghese: reserva obrigatória, não vende na porta. 26/12 é Santo Stefano — confirmar que abre; plano B: dia 27 à tarde, depois do Coliseu.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">4</span><div class="day-title">Dom 27/12 · Roma Antiga <span>· Roma</span></div><span class="day-temp">5–13 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Coliseu às 8h45</b>, Full Experience (arena + subterrâneos) — chegar às 8h15. Depois <b>Palatino</b> e <b>Fórum Romano</b> com o mesmo ingresso (parque fecha às 16h30; última entrada 15h30).</dd>
+    <dt>Almoço</dt><dd>Bairro <b>Monti</b>, a 10 min a pé do Fórum.</dd>
+    <dt>Tarde</dt><dd>Subir ao <b>Campidoglio</b> e ver o Fórum do mirante atrás do Palazzo Senatorio — grátis, lindo no pôr do sol (~16h40). Depois, descanso no hotel.</dd>
+    <dt>Noite</dt><dd>Aperitivo e jantar em Monti.</dd>
+    <dt>Como ir</dt><dd class="tip">Sair do hotel até ~7h45. Manzoni → San Giovanni (Linha A) → Linha C até Colosseo–Fori Imperiali. Ou ~25 min a pé. Nada de Vaticano hoje: último domingo do mês é grátis e lotado.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">5</span><div class="day-title">Seg 28/12 · Pantheon de manhã, Vaticano à tarde <span>· Roma</span></div><span class="day-temp">4–12 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Pantheon</b> (abre às 9h) → <b>Sant'Ignazio</b> (teto em ilusão de ótica, grátis) → <b>San Luigi dei Francesi</b> (três Caravaggios, grátis; fecha ~12h45–14h30). Depois, a pé até o Vaticano (~25 min): Piazza Navona → Ponte Sant'Angelo → Borgo.</dd>
+    <dt>Almoço</dt><dd>Prati, perto da entrada dos museus: <b>Mercato Trionfale</b> (até ~14h) ou pizza <i>al taglio</i>.</dd>
+    <dt>Tarde</dt><dd><b>Visita guiada oficial aos Museus do Vaticano e à Capela Sistina</b> (~2h). Chegar 20 min antes do horário da reserva.</dd>
+    <dt>Fim da tarde</dt><dd><b>Basílica de São Pedro</b> (grátis; fecha às 18h30) e, ao escurecer, a Praça São Pedro iluminada, com a árvore e o presépio.</dd>
+    <dt>Noite</dt><dd>Jantar em Borgo ou Prati; volta Ottaviano → Manzoni. Deixar as malas de Orvieto prontas.</dd>
+    <dt>Como ir</dt><dd class="tip">Manzoni → Barberini (Linha A) e ~15 min a pé até o Pantheon, passando pela Fontana di Trevi. Alternativa: subir na cúpula de São Pedro de manhã (aí o Pantheon fica de fora).</dd>
+  </dl>
+</div>
+
+<div class="part">Orvieto — 29 e 30 de dezembro</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">6</span><div class="day-title">Ter 29/12 · Roma ➔ Orvieto <span>· Orvieto</span></div><span class="day-temp">2–10 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>Check-out, Manzoni → Termini e <b>trem regional ~10h</b> (~1h15–1h30). Comprar no app no dia; bilhete de papel precisa ser validado.</dd>
+    <dt>Chegada</dt><dd>~11h30. A estação fica no pé do penhasco: táxi até o hotel (~10 min) ou funicular até a Piazza Cahen (2 min) + minibus. Entregar as malas.</dd>
+    <dt>Almoço</dt><dd><i>Umbrichelli</i> com trufa e uma taça de <i>Orvieto Classico</i>.</dd>
+    <dt>Tarde</dt><dd><b>Duomo de Orvieto</b>: fachada de mosaicos dourados e a <b>Cappella di San Brizio</b> (<i>Juízo Final</i> de Signorelli, que inspirou Michelangelo na Sistina). Fecha ~17h.</dd>
+    <dt>Pôr do sol</dt><dd>~16h45 na beira do penhasco: jardins da Fortezza Albornoz ou um trecho do <i>Anello della Rupe</i>.</dd>
+    <dt>Noite</dt><dd>Cidade silenciosa: jantar com calma e o Duomo iluminado.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">7</span><div class="day-title">Qua 30/12 · Orvieto subterrânea ➔ Florença <span>· Orvieto e Florença</span></div><span class="day-temp">2–10 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Pozzo di San Patrizio</b> na abertura (~10h; 248 degraus para descer e 248 para subir). Depois, <b>Orvieto Underground</b> das 11h (~1h; saída na Piazza Duomo, 23).</dd>
+    <dt>Almoço</dt><dd>Perto da Piazza Duomo.</dd>
+    <dt>Tarde</dt><dd>Buscar as malas, táxi até a estação e <b>regional direto ~14h</b> → Firenze SMN ~16h10. O hotel fica a 200 m da estação.</dd>
+    <dt>Noite</dt><dd>Primeiro passeio: Piazza del Duomo iluminada → Piazza della Repubblica → <b>Piazza della Signoria</b> → <b>Ponte Vecchio</b> à noite.</dd>
+    <dt>Ingressos</dt><dd class="tip">Tudo no dia: Pozzo, Underground e trem. Confirmar o horário de inverno da Underground.</dd>
+  </dl>
+</div>
+
+<div class="part">Florença &amp; Toscana — 30 de dezembro a 05 de janeiro</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">8</span><div class="day-title">Qui 31/12 · Uffizi &amp; Réveillon <span>· Florença</span></div><span class="day-temp">2–10 °C · meia-noite ~4 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Galleria degli Uffizi às 9h30</b> (~2h30–3h): Botticelli, Leonardo, Michelangelo, Caravaggio. Chegar 15 min antes; conferir no voucher qual porta usar.</dd>
+    <dt>Almoço</dt><dd>Atravessar a Ponte Vecchio para o <b>Oltrarno</b>.</dd>
+    <dt>Tarde</dt><dd><b>Spa do hotel</b> (horário agendado).</dd>
+    <dt>Noite</dt><dd>~19h, lanche no <b>Mercato Centrale</b> (1º andar, 5 min do hotel; €15–25 por pessoa) — um segura a mesa, o outro pede. Sair ~21h–21h30, passar no hotel para se agasalhar e seguir para a praça. Plano B: <i>schiacciata</i> no All'Antico Vinaio (Via de' Neri 65r). À meia-noite, shows grátis nas praças — Santa Croce costuma ter o principal.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">9</span><div class="day-title">Sex 01/01 · Ano Novo sem relógio <span>· Florença</span></div><span class="day-temp">2–10 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>Quase tudo fecha (Uffizi, Accademia, Pitti, cúpula). Dia para acordar tarde.</dd>
+    <dt>Tarde</dt><dd>Oltrarno a pé → bairro <b>San Niccolò</b> → subida pelas <i>Rampe</i> até a <b>Piazzale Michelangelo</b> → <b>San Miniato al Monte</b> (grátis; vésperas em gregoriano no fim da tarde — confirmar horário). Pôr do sol sobre Florença. Se o Jardim de Boboli abrir em 01/01, dá para encaixar.</dd>
+    <dt>Noite</dt><dd>Muitos restaurantes fecham: reservar ou confirmar antes.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">10</span><div class="day-title">Sáb 02/01 · Duomo &amp; San Lorenzo <span>· Florença</span></div><span class="day-temp">2–10 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>Complexo do Duomo com o <b>Brunelleschi Pass</b>: subida da <b>cúpula</b> (horário marcado, 463 degraus) → <b>Batistério</b> (teto de mosaico dourado) → <b>Museo dell'Opera del Duomo</b> (portas de Ghiberti, <i>Pietà</i> de Michelangelo). A Catedral é grátis.</dd>
+    <dt>Almoço</dt><dd><b>Mercato Centrale</b>, a 5 min do hotel.</dd>
+    <dt>Tarde</dt><dd>Feira de couro de <b>San Lorenzo</b> e, se quiserem, as <b>Capelas Mediceias</b>. Ou descanso.</dd>
+    <dt>Noite</dt><dd><i>Bistecca alla fiorentina</i> — vendida por peso, um corte serve o casal.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">11</span><div class="day-title">Dom 03/01 · Bate-volta a Siena <span>· Siena</span></div><span class="day-temp">2–9 °C</span></div>
+  <dl class="slots">
+    <dt>Ida</dt><dd>~9h30, <b>ônibus rápido da Autolinee Toscane</b> (~1h15), ao lado da estação SMN, chega no centro de Siena. O trem leva ~1h30 e para no pé do morro.</dd>
+    <dt>Manhã</dt><dd><b>Piazza del Campo</b>, <b>Palazzo Pubblico</b> (Torre del Mangia, opcional) e as ruelas medievais.</dd>
+    <dt>Almoço</dt><dd><i>Pici</i> e, de sobremesa, <i>panforte</i> ou <i>ricciarelli</i>.</dd>
+    <dt>Tarde</dt><dd><b>Duomo de Siena</b> (aos domingos abre às 13h30) com o OPA SI Pass e o mirante do <b>Facciatone</b>.</dd>
+    <dt>Volta</dt><dd>Ficar até escurecer (~16h45) para ver a Piazza del Campo iluminada e voltar no ônibus ou trem das ~19h. Domingo tem menos horários: conferir o último.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">12</span><div class="day-title">Seg 04/01 · Chianti &amp; San Gimignano <span>· Toscana</span></div><span class="day-temp">2–10 °C</span></div>
+  <dl class="slots">
+    <dt>Dia todo</dt><dd>Tour em pequeno grupo: <b>2 vinícolas no Chianti</b> com degustação <i>DOCG</i> e <b>almoço toscano harmonizado</b>, mais parada em <b>San Gimignano</b> (torres medievais e o gelato da Piazza della Cisterna). Na segunda os museus de Florença fecham.</dd>
+    <dt>Noite</dt><dd>Jantar de despedida da Toscana.</dd>
+    <dt>Plano B</dt><dd class="tip">Sem tour: Fiesole (ônibus 7, 20 min — vista de Florença do alto) ou descanso.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">13</span><div class="day-title">Ter 05/01 · Accademia &amp; ida para Munique <span>· Florença ➔ Munique</span></div><span class="day-temp">3–11 °C / −2 a 4 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd><b>Galleria dell'Accademia às 9h30</b> — o <i>David</i> (~1h). Entrada pela Via Ricasoli 58/60. Direto ao David, depois o resto com calma.</dd>
+    <dt>Depois</dt><dd>Check-out e malas na recepção do Mia Cara. Até a hora de ir: Mercato Centrale e a feira de couro de San Lorenzo, ou a <b>Officina Profumo-Farmaceutica di Santa Maria Novella</b>, gelato e um último café.</dd>
+    <dt>Ida</dt><dd>Avião Air Dolomiti ~17h15 → Munique ~18h30 (bonde T2 da parada Unità até o aeroporto, 20 min; sair do hotel ~15h15) <b>ou</b> trem de dia com troca em Verona (~13h–14h → ~21h–22h).<br>Opção escolhida: <span class="blank" style="min-width:60mm">&nbsp;</span></dd>
+    <dt>Chegada</dt><dd class="tip">Do aeroporto, trem S1 até Moosach (~30 min). Da Hauptbahnhof, U1 até Olympia-Einkaufszentrum (~12 min).</dd>
+  </dl>
+</div>
+
+<div class="part">Munique — 05 a 07 de janeiro · Roma — última noite</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">14</span><div class="day-title">Qua 06/01 · Dia de Reis na neve <span>· Munique</span></div><span class="day-temp">−2 a 4 °C · pistas mais frias</span></div>
+  <dl class="slots">
+    <dt>Dia todo</dt><dd><b>Esqui com os amigos</b> (estação: <span class="blank" style="min-width:35mm">&nbsp;</span>). Feriado na Baviera: as pistas lotam — passe comprado online e chegar cedo. Os teleféricos costumam fechar ~16h–16h30.</dd>
+    <dt>Noite</dt><dd>Jantar com os amigos — se tiverem pique, numa cervejaria tradicional (Augustiner ou Hofbräuhaus). Lojas e Viktualienmarkt fechados pelo feriado.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">15</span><div class="day-title">Qui 07/01 · Manhã em Munique &amp; voo para Roma <span>· Munique ➔ Roma</span></div><span class="day-temp">−2 a 4 °C / 5–12 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>A definir — castelo com os amigos (a confirmar). Se for <b>Neuschwanstein</b>: no inverno abre das 10h às 16h; visita das 10h reservada online; sair de Munique ~7h45 (~2h de carro); subida a pé 30–40 min; a ponte Marienbrücke pode estar fechada por gelo; sair de lá ~11h30.</dd>
+    <dt>Tarde</dt><dd>Trem S1 de Moosach ao aeroporto (~30 min; pegar o trem com destino <i>Flughafen</i>, porque a S1 se divide). No aeroporto até ~15h45 → <b>easyJet 17h25 → Fiumicino 19h05</b> → hotel (Trastevere: trem FL1, ~30 min; Termini: Leonardo Express).</dd>
+    <dt>Noite</dt><dd><b>Jantar de despedida</b> por volta das 20h30–21h.</dd>
+    <dt>Lembrete</dt><dd class="tip">Check-in online da TAP para amanhã: abre à 1h35 (horário de Roma) — fazer ao acordar, ainda em Munique.</dd>
+  </dl>
+</div>
+
+<div class="day">
+  <div class="day-head"><span class="day-num">16</span><div class="day-title">Sex 08/01 · Volta para casa <span>· Roma ➔ Fortaleza</span></div><span class="day-temp">5–12 °C</span></div>
+  <dl class="slots">
+    <dt>Manhã</dt><dd>Check-out ~10h → aeroporto até ~11h30: trem FL1 da estação Trastevere (~30 min) ou Leonardo Express de Termini (32 min).</dd>
+    <dt>Voos</dt><dd><b>TP833</b> 13:35 → Lisboa 15:45 · <b>TP35</b> 17:30 → Fortaleza 21:05.</dd>
+  </dl>
+</div>
+
+<div class="two-col" style="margin-top:14pt">
+  <div class="box">
+    <h3>Bom saber</h3>
+    <ul>
+      <li><b>Emergência</b> em qualquer país da UE: <b>112</b>.</li>
+      <li>Na maquininha ou no caixa eletrônico, sempre <b>cobrar em euros</b>, nunca em reais.</li>
+      <li>Bilhete de papel de trem regional precisa ser <b>validado</b> antes de embarcar.</li>
+      <li>Roma: bilhete semanal <b>CIS (€29)</b>, validado na manhã de 25/12, vale até 31/12.</li>
+      <li>Táxi só em ponto oficial ou pelos apps it Taxi / FreeNow.</li>
+      <li>Nas praças do Réveillon é proibido garrafa de vidro.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Levar impresso</h3>
+    <ul style="list-style:none; padding-left:0">
+      <li><span class="check"></span>Passaportes e cópias</li>
+      <li><span class="check"></span>Apólice do seguro viagem</li>
+      <li><span class="check"></span>Cartões de embarque (TAP e easyJet)</li>
+      <li><span class="check"></span>Reservas dos hotéis</li>
+      <li><span class="check"></span>Vouchers: Borghese, Coliseu, Vaticano, Uffizi, Brunelleschi, Accademia</li>
+      <li><span class="check"></span>Tour do Chianti e passe de esqui</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
